@@ -51,18 +51,18 @@ The rest of the `TFM` file may be regarded as a sequence of ten data arrays havi
 
 #### `TFM` File Body Structure
 
-|           Name           |    Range    |         Type        |
-|--------------------------|-------------|---------------------|
-| `[header](#header)`      | `[0..lh-1]` | `stuff`             |
-| `[char_info](#charinfo)` | `[bc..ec]`  | `char_info_word`    |
-| `width`                  | `[0..nw-1]` | `fix_word`          |
-| `height`                 | `[0..nh-1]` | `fix_word`          |
-| `depth`                  | `[0..nd-1]` | `fix_word`          |
-| `italic`                 | `[0..ni-1]` | `fix_word`          |
-| `[lig_kern](#ligkern)`   | `[0..nl-1]` | `lig_kern_command`  |
-| `kern`                   | `[0..nk-1]` | `fix_word`          |
-| `[exten](#exten)`        | `[0..ne-1]` | `extensible_recipe` |
-| `[param](#param)`        | `[1..np]`   | `fix_word`          |
+|           Name         |    Range    |         Type        |
+|------------------------|-------------|---------------------|
+| [header](#header)      | `[0..lh-1]` | `stuff`             |
+| [char_info](#charinfo) | `[bc..ec]`  | `char_info_word`    |
+| width                  | `[0..nw-1]` | `fix_word`          |
+| height                 | `[0..nh-1]` | `fix_word`          |
+| depth                  | `[0..nd-1]` | `fix_word`          |
+| italic                 | `[0..ni-1]` | `fix_word`          |
+| [lig_kern](#ligkern)   | `[0..nl-1]` | `lig_kern_command`  |
+| kern                   | `[0..nk-1]` | `fix_word`          |
+| [exten](#exten)        | `[0..ne-1]` | `extensible_recipe` |
+| [param](#param)        | `[1..np]`   | `fix_word`          |
 
 The most important data type used here is a `fix_word`, which is a 32-bit representation of a binary fraction. A `fix_word` is a signed quantity, with the two's complement of the entire word used to represent negation. Of the 32 bits in a `fix_word`, exactly 12 are to the left of the binary point; thus, the largest `fix_word` value is `2048-2^{-20}`, and the smallest is -2048. We will see below, however, that all but one of the `fix_word` values will lie between -16 and +16.
 
